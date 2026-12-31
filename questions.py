@@ -1,71 +1,233 @@
-"""초등 영어 5학년 김태은 지도서 5~12단원의 주요 어휘 중 파닉스 연습에 쓸 단어.
-일부 보기는 소리 구별용으로 교과서 밖의 쉬운 단어를 포함합니다.
-주요 정답 단어는 5~12단원 지도서 단어 또는 핵심 표현에 포함된 단어입니다.
+"""5·6학년 공용 파닉스 음성-철자 게임용 문항 150개.
+
+수준별 50문제(단어 듣고 찾기 34, 첫소리 철자 고르기 8, 소리 조각 조립 8).
+5학년 지도서 5~12단원, 6학년 지도서 10단원의 일부 단어와
+기초 파닉스 지도를 위한 공통 연습 단어를 함께 사용한다.
+학년별 교과서 전체 범위의 공식 문항이 아니라 수준별 연습문제이다.
 """
+from __future__ import annotations
 
-# kind: word (듣고 단어 고르기) / onset (첫소리 글자 찾기)
-# first phonics에는 짧고 발음이 비교적 규칙적인 단어를 우선 배치.
-QUESTIONS = [
-    {"id": "e01", "lesson": 5, "level": "easy", "kind": "word", "word": "camp", "options": ["camp", "lamp", "cap", "come"], "tip": "camp는 c-a-m-p 순서로 읽어요."},
-    {"id": "e02", "lesson": 5, "level": "easy", "kind": "word", "word": "shop", "options": ["shop", "ship", "chop", "stop"], "tip": "shop은 sh로 시작해요."},
-    {"id": "e03", "lesson": 5, "level": "easy", "kind": "word", "word": "ski", "options": ["sky", "see", "ski", "sea"], "tip": "ski는 sk로 시작하고 끝이 i예요."},
-    {"id": "e04", "lesson": 6, "level": "easy", "kind": "word", "word": "bed", "options": ["bad", "bid", "bed", "bud"], "tip": "bed의 가운데 모음은 e예요."},
-    {"id": "e05", "lesson": 6, "level": "easy", "kind": "word", "word": "get", "options": ["got", "get", "gate", "gut"], "tip": "get은 g-e-t이에요."},
-    {"id": "e06", "lesson": 7, "level": "easy", "kind": "word", "word": "beach", "options": ["bench", "beach", "peach", "batch"], "tip": "beach는 b로 시작하고 ea가 긴 /iː/ 소리를 내요."},
-    {"id": "e07", "lesson": 7, "level": "easy", "kind": "word", "word": "movie", "options": ["movie", "move", "money", "music"], "tip": "movie는 m-o-v-i-e 순서예요."},
-    {"id": "e08", "lesson": 8, "level": "easy", "kind": "word", "word": "math", "options": ["map", "match", "math", "mouth"], "tip": "math는 th로 끝나요."},
-    {"id": "e09", "lesson": 8, "level": "easy", "kind": "word", "word": "art", "options": ["ant", "arm", "art", "are"], "tip": "art는 a-r-t예요."},
-    {"id": "e10", "lesson": 12, "level": "easy", "kind": "word", "word": "bus", "options": ["bun", "bus", "bug", "but"], "tip": "bus는 b-u-s 순서로 읽어요."},
-    {"id": "e11", "lesson": 10, "level": "easy", "kind": "word", "word": "bank", "options": ["bark", "bang", "bank", "back"], "tip": "bank는 b-a-n-k예요."},
-    {"id": "e12", "lesson": 10, "level": "easy", "kind": "word", "word": "left", "options": ["lift", "left", "leaf", "late"], "tip": "left는 l-e-f-t예요."},
-    {"id": "e13", "lesson": 11, "level": "easy", "kind": "word", "word": "cook", "options": ["cool", "book", "look", "cook"], "tip": "cook의 oo는 짧은 /ʊ/ 소리예요."},
-    {"id": "e14", "lesson": 11, "level": "easy", "kind": "word", "word": "fly", "options": ["fly", "fry", "play", "flag"], "tip": "fly는 f-l-y예요."},
-    {"id": "e15", "lesson": 12, "level": "easy", "kind": "word", "word": "trip", "options": ["trap", "tip", "trip", "drip"], "tip": "trip은 tr로 시작하고 가운데 i가 있어요."},
-    {"id": "e16", "lesson": 12, "level": "easy", "kind": "word", "word": "stay", "options": ["say", "stay", "star", "step"], "tip": "stay는 st로 시작하고 ay로 끝나요."},
+QUESTIONS: list[dict] = []
 
-    {"id": "s01", "lesson": 5, "level": "easy", "kind": "onset", "word": "shop", "answer": "sh", "options": ["ch", "sh", "th", "st"], "tip": "shop의 첫소리는 sh예요."},
-    {"id": "s02", "lesson": 5, "level": "easy", "kind": "onset", "word": "camp", "answer": "c", "options": ["g", "t", "c", "b"], "tip": "camp의 c는 /k/ 소리를 내요."},
-    {"id": "s03", "lesson": 6, "level": "easy", "kind": "onset", "word": "get", "answer": "g", "options": ["c", "g", "j", "b"], "tip": "get은 g로 시작해요."},
-    {"id": "s04", "lesson": 7, "level": "easy", "kind": "onset", "word": "beach", "answer": "b", "options": ["p", "d", "b", "t"], "tip": "beach는 b로 시작해요."},
-    {"id": "s05", "lesson": 8, "level": "easy", "kind": "onset", "word": "math", "answer": "m", "options": ["n", "m", "p", "w"], "tip": "math는 m으로 시작해요."},
-    {"id": "s06", "lesson": 9, "level": "easy", "kind": "onset", "word": "garden", "answer": "g", "options": ["g", "c", "j", "d"], "tip": "garden은 g로 시작해요."},
-    {"id": "s07", "lesson": 10, "level": "easy", "kind": "onset", "word": "store", "answer": "st", "options": ["tr", "sh", "st", "ch"], "tip": "store는 st로 시작해요."},
-    {"id": "s08", "lesson": 11, "level": "easy", "kind": "onset", "word": "cook", "answer": "c", "options": ["p", "b", "c", "t"], "tip": "cook은 글자 c로 시작해요. k도 같은 /k/ 소리를 낼 수 있어요."},
-    {"id": "s09", "lesson": 12, "level": "easy", "kind": "onset", "word": "trip", "answer": "tr", "options": ["dr", "tr", "br", "cr"], "tip": "trip은 tr로 시작해요."},
-    {"id": "s10", "lesson": 12, "level": "easy", "kind": "onset", "word": "stay", "answer": "st", "options": ["sh", "st", "sk", "sp"], "tip": "stay는 st로 시작해요."},
 
-    {"id": "m01", "lesson": 5, "level": "mixed", "kind": "word", "word": "hiking", "options": ["hiding", "hiking", "hitting", "having"], "tip": "hiking은 hik-ing으로 나누어 볼 수 있어요."},
-    {"id": "m02", "lesson": 6, "level": "mixed", "kind": "word", "word": "homework", "options": ["housework", "homework", "homeward", "homeroom"], "tip": "home + work로 이루어진 단어예요."},
-    {"id": "m03", "lesson": 7, "level": "mixed", "kind": "word", "word": "soccer", "options": ["sugar", "soccer", "socks", "sister"], "tip": "soccer의 처음 부분은 soc이에요."},
-    {"id": "m04", "lesson": 8, "level": "mixed", "kind": "word", "word": "science", "options": ["silence", "sentence", "science", "since"], "tip": "science는 sci로 시작해요."},
-    {"id": "m05", "lesson": 8, "level": "mixed", "kind": "word", "word": "music", "options": ["museum", "music", "magic", "movie"], "tip": "music은 mu-sic 두 부분으로 나누어 볼 수 있어요."},
-    {"id": "m06", "lesson": 9, "level": "mixed", "kind": "word", "word": "kitchen", "options": ["kitten", "kitchen", "chicken", "children"], "tip": "kitchen에는 tch처럼 /tʃ/ 소리를 나타내는 철자가 있어요."},
-    {"id": "m07", "lesson": 9, "level": "mixed", "kind": "word", "word": "garden", "options": ["guard", "garden", "golden", "grand"], "tip": "garden은 gar-den으로 나누어 볼 수 있어요."},
-    {"id": "m08", "lesson": 10, "level": "mixed", "kind": "word", "word": "bridge", "options": ["bride", "bright", "bridge", "brick"], "tip": "bridge는 br로 시작하고 dge로 끝나요."},
-    {"id": "m09", "lesson": 10, "level": "mixed", "kind": "word", "word": "straight", "options": ["street", "straight", "strict", "stretch"], "tip": "straight의 앞부분 str을 확인해요."},
-    {"id": "m10", "lesson": 11, "level": "mixed", "kind": "word", "word": "pilot", "options": ["pilot", "pillow", "plate", "planet"], "tip": "pilot은 pi-lot 두 부분으로 읽어요."},
-    {"id": "m11", "lesson": 11, "level": "mixed", "kind": "word", "word": "doctor", "options": ["actor", "dollar", "doctor", "daughter"], "tip": "doctor의 첫소리는 /d/예요."},
-    {"id": "m12", "lesson": 12, "level": "mixed", "kind": "word", "word": "winter", "options": ["winner", "winter", "water", "window"], "tip": "winter에는 nt 소리가 이어져요."},
-    {"id": "m13", "lesson": 12, "level": "mixed", "kind": "word", "word": "coding", "options": ["coming", "cooking", "coding", "coating"], "tip": "coding은 cod-ing으로 나누어 볼 수 있어요."},
-]
+def add_words(level: str, rows: str, prefix: str) -> None:
+    for i, line in enumerate(rows.strip().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        word, distractors, tip = [s.strip() for s in line.split('|')]
+        other = [x.strip() for x in distractors.split(',')]
+        options = [word, *other]
+        assert len(options) == 4 and len(set(options)) == 4, (level, word)
+        QUESTIONS.append({"id": f"{prefix}w{i:02d}", "level": level,
+                          "kind": "word", "word": word, "options": options, "tip": tip})
 
-# 글자를 하나씩 조립하는 문제: 정답 조각 2~3개와 오답 조각 포함.
-QUESTIONS += [
-    {"id":"b01","lesson":12,"level":"easy","kind":"build","word":"bus","parts":["b","u","s"],"options":["b","u","s","a"],"tip":"b + u + s = bus"},
-    {"id":"b02","lesson":6,"level":"easy","kind":"build","word":"bed","parts":["b","e","d"],"options":["b","e","d","a"],"tip":"b + e + d = bed"},
-    {"id":"b03","lesson":5,"level":"easy","kind":"build","word":"shop","parts":["sh","o","p"],"options":["sh","o","p","ch"],"tip":"sh + o + p = shop"},
-    {"id":"b04","lesson":11,"level":"easy","kind":"build","word":"cook","parts":["c","oo","k"],"options":["c","oo","k","ck"],"tip":"c + oo + k = cook"},
-    {"id":"b05","lesson":12,"level":"easy","kind":"build","word":"trip","parts":["tr","i","p"],"options":["tr","i","p","dr"],"tip":"tr + i + p = trip"},
-    {"id":"b06","lesson":8,"level":"easy","kind":"build","word":"math","parts":["m","a","th"],"options":["m","a","th","n"],"tip":"m + a + th = math"},
-    {"id":"b07","lesson":10,"level":"easy","kind":"build","word":"bank","parts":["b","a","nk"],"options":["b","a","nk","d"],"tip":"b + a + nk = bank"},
-    {"id":"b08","lesson":5,"level":"easy","kind":"build","word":"camp","parts":["c","am","p"],"options":["c","am","p","t"],"tip":"c + am + p = camp"},
-    {"id":"b09","lesson":6,"level":"easy","kind":"build","word":"get","parts":["g","e","t"],"options":["g","e","t","a"],"tip":"g + e + t = get"},
-    {"id":"b10","lesson":12,"level":"easy","kind":"build","word":"stay","parts":["st","ay"],"options":["st","ay","s","ai"],"tip":"st + ay = stay"},
-]
 
-BY_ID = {item["id"]: item for item in QUESTIONS}
-assert len(BY_ID) == len(QUESTIONS)
-assert all(len(item["options"]) == 4 for item in QUESTIONS)
-assert all(len(set(item["options"])) == 4 for item in QUESTIONS)
-assert all(item.get("answer", item["word"]) in item["options"] for item in QUESTIONS if item["kind"] != "build")
-assert all("".join(item["parts"]) == item["word"] for item in QUESTIONS if item["kind"] == "build")
+def add_onsets(level: str, rows: str, prefix: str) -> None:
+    for i, line in enumerate(rows.strip().splitlines(), 1):
+        if not line.strip():
+            continue
+        word, correct, distractors, tip = [s.strip() for s in line.split('|')]
+        options = [correct, *[x.strip() for x in distractors.split(',')]]
+        assert len(options) == 4 and len(set(options)) == 4, (word, options)
+        QUESTIONS.append({"id": f"{prefix}o{i:02d}", "level": level,
+                          "kind": "onset", "word": word, "answer": correct,
+                          "options": options, "tip": tip})
+
+
+def add_builds(level: str, rows: str, prefix: str) -> None:
+    for i, line in enumerate(rows.strip().splitlines(), 1):
+        if not line.strip():
+            continue
+        word, parts, distractor, tip = [s.strip() for s in line.split('|')]
+        parts = [p.strip() for p in parts.split(',')]
+        assert 2 <= len(parts) <= 3
+        options = [*parts, *[x.strip() for x in distractor.split(',')]]
+        assert len(options) == 4 and len(set(options)) == 4, (word, options)
+        assert "".join(parts) == word
+        QUESTIONS.append({"id": f"{prefix}b{i:02d}", "level": level,
+                          "kind": "build", "word": word, "parts": parts,
+                          "options": options, "tip": tip})
+
+
+# 초급: 규칙적인 짧은 모음(CVC), 기본 첫소리와 글자 조합.
+add_words("beginner", """
+cat | cap,cut,cot | c-a-t의 짧은 a 소리를 들어요.
+cap | cat,cup,cop | 끝소리는 p예요.
+map | mop,man,mat | 가운데 짧은 a 소리를 확인해요.
+bag | big,bug,beg | bag의 a는 짧은 모음이에요.
+fan | fin,fun,pan | f-a-n의 소리를 합쳐요.
+hat | hot,hit,had | hat와 hot의 모음이 달라요.
+jam | gem,ham,job | j-a-m 소리를 차례로 들어요.
+van | fan,ven,man | van의 첫소리는 /v/예요.
+bed | bad,bid,bud | b-e-d의 짧은 e 소리를 들어요.
+pen | pan,pin,pun | pen의 가운데 모음은 e예요.
+ten | tan,tin,ton | ten의 e 소리를 확인해요.
+red | rid,rod,rat | red는 짧은 e로 읽어요.
+hen | hand,ham,pen | hen은 h-e-n이에요.
+net | nut,not,nap | net의 끝 글자는 t예요.
+get | got,gut,gate | g-e-t을 이어서 읽어요.
+pig | peg,pug,pit | pig는 짧은 i 소리예요.
+pin | pen,pan,pun | pin의 가운데 모음은 i예요.
+sit | sat,set,sip | sit의 끝소리는 t예요.
+six | sick,fix,sit | six의 마지막 글자는 x예요.
+big | bag,beg,bug | big의 짧은 i 소리를 들어요.
+win | wan,when,wing | w-i-n을 이어 읽어요.
+dog | dig,dug,dot | dog의 가운데 모음은 o예요.
+log | leg,lug,lock | log의 끝소리는 g예요.
+hot | hat,hit,hop | hot의 짧은 o 소리를 확인해요.
+fox | fix,box,fog | fox의 시작 소리는 f예요.
+box | bus,fox,boss | box는 b-o-x예요.
+pot | pat,pet,put | pot의 가운데 모음은 o예요.
+sun | sum,sin,sat | sun의 u는 짧은 모음 소리예요.
+bus | boss,buzz,bun | bus는 b-u-s예요.
+run | ran,ring,rug | run의 짧은 u 소리를 확인해요.
+cup | cap,coop,cut | cup의 끝소리는 p예요.
+cut | cat,cot,cub | cut의 끝소리는 t예요.
+mud | mad,mid,mug | mud의 가운데 u를 들어요.
+fun | fan,fin,fen | fun은 f-u-n이에요.
+""", "b")
+add_onsets("beginner", """
+cat | c | p,b,t | cat는 /k/ 소리로 시작해요.
+bus | b | p,d,t | bus의 첫소리는 /b/예요.
+sun | s | sh,ch,th | sun의 첫소리는 /s/예요.
+dog | d | t,b,g | dog의 첫소리는 /d/예요.
+van | v | f,w,s | van의 첫소리는 /v/예요.
+pig | p | b,d,t | pig의 첫소리는 /p/예요.
+red | r | l,w,d | red의 첫소리는 /r/예요.
+hat | h | f,m,p | hat의 첫소리는 /h/예요.
+""", "b")
+add_builds("beginner", """
+bus | b,u,s | a | b / u / s 소리를 차례로 이어 보세요.
+bed | b,e,d | a | b / e / d를 합쳐요.
+sun | s,u,n | a | s / u / n을 합쳐요.
+map | m,a,p | t | m / a / p를 합쳐요.
+get | g,e,t | a | g / e / t를 합쳐요.
+cup | c,u,p | o | c / u / p를 합쳐요.
+cat | c,a,t | o | c / a / t를 합쳐요.
+win | w,i,n | e | w / i / n을 합쳐요.
+""", "b")
+
+# 중급: sh/ch/th/wh, 자음군, 이중모음, 장모음(silent e).
+add_words("intermediate", """
+shop | ship,chop,stop | shop의 sh 소리와 짧은 o를 들어요.
+ship | shop,chip,sheep | ship의 가운데 모음은 짧은 i예요.
+chop | shop,chip,stop | chop의 ch 소리를 확인해요.
+chip | ship,chop,cheap | chip의 첫소리는 ch예요.
+fish | dish,finish,fit | fish의 마지막은 sh 소리예요.
+dish | fish,dash,ditch | dish의 끝은 sh예요.
+wish | wash,which,with | wish에는 짧은 i와 sh가 있어요.
+chat | cat,chart,chip | chat는 ch로 시작해요.
+chin | chain,thin,chick | chin의 첫소리는 ch예요.
+much | match,march,munch | much는 끝에 ch 소리가 나요.
+bath | bat,batch,path | bath의 끝소리는 th예요.
+math | match,mouth,mat | math의 끝에 th가 있어요.
+thin | tin,then,thing | thin은 무성 th 소리로 시작해요.
+this | these,thin,thus | this와 thin의 모음이 달라요.
+that | chat,than,thick | that은 th로 시작해요.
+when | win,whine,then | when의 끝소리는 n이에요.
+what | when,wet,wait | what의 소리를 듣고 철자를 골라요.
+white | while,wide,write | white에는 wh와 긴 i가 있어요.
+whale | wheel,while,wall | whale의 a_e는 긴 a 소리예요.
+blue | blow,blur,black | blue에는 긴 /uː/ 소리가 있어요.
+black | block,blank,back | black은 bl로 시작해요.
+green | grin,grain,gray | green의 ee는 긴 /iː/ 소리예요.
+swim | swing,swam,swum | swim은 sw로 시작해요.
+stop | step,shop,spot | stop은 st로 시작해요.
+trip | trap,drip,trick | trip은 tr로 시작해요.
+train | trail,rain,brain | train의 ai는 긴 a 소리예요.
+smile | small,smell,smiling | smile은 긴 i를 포함해요.
+skate | state,scale,skirt | skate는 sk로 시작하고 a_e가 있어요.
+plane | plan,plate,plant | plane에는 긴 a 소리가 있어요.
+cake | cat,make,coke | cake의 a_e가 긴 a 소리를 내요.
+bike | back,like,big | bike의 i_e가 긴 i 소리를 내요.
+home | hope,hum,horn | home의 o_e가 긴 o 소리를 내요.
+rain | run,ran,ring | rain의 ai는 긴 a 소리예요.
+boat | boot,beat,bought | boat의 oa는 긴 o 소리를 내요.
+""", "m")
+add_onsets("intermediate", """
+shop | sh | ch,th,st | shop의 sh는 /ʃ/ 소리예요.
+chop | ch | sh,th,st | chop의 ch는 /tʃ/ 소리예요.
+thin | th | sh,ch,wh | thin의 th는 /θ/ 소리예요.
+whale | wh | sh,ch,th | whale은 wh로 시작해요.
+train | tr | dr,br,cr | train은 tr로 시작해요.
+smile | sm | sn,sl,st | smile은 sm으로 시작해요.
+skate | sk | st,sp,sh | skate는 sk로 시작해요.
+swim | sw | st,sm,sl | swim은 sw로 시작해요.
+""", "m")
+add_builds("intermediate", """
+shop | sh,o,p | ch | sh / o / p를 합쳐요.
+fish | f,i,sh | ch | f / i / sh를 합쳐요.
+chop | ch,o,p | sh | ch / o / p를 합쳐요.
+swim | sw,i,m | sm | sw / i / m을 합쳐요.
+stop | st,o,p | sp | st / o / p를 합쳐요.
+train | tr,ai,n | dr | tr / ai / n을 합쳐요.
+plane | pl,a,ne | bl | pl / a / ne를 이어 읽어요.
+cake | c,a,ke | t | cake의 끝 e는 앞의 모음을 길게 읽게 해요.
+""", "m")
+
+# 고급: 다음절 단어, 자음군, 복잡한 철자/소리 대응, 6학년 단어 포함.
+add_words("advanced", """
+airplane | airport,airline,airship | airplane은 air + plane이에요.
+painted | pointed,panted,planted | painted는 paint + ed예요.
+picture | pitcher,mixture,pictures | picture의 pic과 ture를 나누어 읽어요.
+tower | towel,power,flower | tower와 towel의 끝소리가 달라요.
+music | museum,magic,mouse | music은 mu-sic으로 나누어 봐요.
+animals | animal,annual,angles | animals의 마지막은 복수형 s예요.
+helped | held,helping,helmet | helped에는 help + ed가 있어요.
+studied | studies,student,study | studied는 study의 과거형이에요.
+wrote | write,wrong,rope | wrote는 wr이 /r/ 소리로 시작해요.
+built | belt,build,bolt | built의 마지막은 lt예요.
+science | silence,since,sentence | science에는 sci 소리가 있어요.
+scientist | science,silent,dentist | scientist는 sci-en-tist로 나누어 봐요.
+library | liberty,laboratory,lively | library는 lib-ra-ry로 나누어 봐요.
+teacher | teaching,cheater,texture | teacher에는 teach + er가 있어요.
+doctor | actor,dollar,daughter | doctor는 doc-tor로 나누어 읽어요.
+winter | winner,water,window | winter는 win-ter로 나누어 봐요.
+garden | guardian,golden,grand | garden은 gar-den으로 나누어 읽어요.
+kitchen | kitten,chicken,catcher | kitchen에는 tch처럼 /tʃ/ 소리가 있어요.
+bridge | bride,brick,bright | bridge의 끝은 dge예요.
+straight | street,stretch,strict | straight는 str로 시작해요.
+beautiful | beauty,butterfly,bountiful | beautiful은 beau-ti-ful로 나누어 봐요.
+dangerous | danger,dinosaur,dancing | dangerous는 dan-ger-ous로 나누어 읽어요.
+adventure | inventor,adventurous,advertise | adventure의 마지막은 ture예요.
+chocolate | charcoal,challenge,chop | chocolate는 choc-o-late로 나누어 봐요.
+photograph | photographer,paragraph,phonics | photograph의 ph는 /f/ 소리예요.
+elephant | elegant,element,excellent | elephant의 ph는 /f/ 소리예요.
+computer | commuter,compare,compete | computer는 com-pu-ter로 나누어 읽어요.
+mountain | fountain,mountainous,maintain | mountain의 ou 소리를 들어요.
+thunder | tinder,under,Thursday | thunder는 th로 시작해요.
+together | tomorrow,teacher,tiger | together는 to-geth-er로 나누어 봐요.
+different | difficult,difference,distant | different는 dif-fer-ent로 나누어 읽어요.
+remember | member,December,return | remember는 re-mem-ber로 나누어 읽어요.
+important | import,impossible,immigrant | important는 im-por-tant로 나누어 봐요.
+yesterday | Saturday,tomorrow,Thursday | yesterday는 yes-ter-day로 나누어 읽어요.
+""", "a")
+add_onsets("advanced", """
+straight | str | spr,scr,st | straight는 str로 시작해요.
+spring | spr | str,spl,scr | spring은 spr로 시작해요.
+splash | spl | spr,str,sl | splash는 spl로 시작해요.
+scream | scr | spr,str,sk | scream은 scr로 시작해요.
+thunder | th | ch,sh,st | thunder의 시작은 th예요.
+photograph | ph | ch,th,sh | photograph의 ph는 /f/ 소리를 내요.
+chocolate | ch | sh,th,st | chocolate는 ch로 시작해요.
+scientist | sc | sk,ch,th | scientist의 sc는 /s/ 소리를 나타내요.
+""", "a")
+add_builds("advanced", """
+airplane | air,plane | ear,plain | air + plane을 합쳐요.
+picture | pic,ture | pit,cher | pic + ture를 이어 보세요.
+painted | paint,ed | point,id | paint + ed를 합쳐요.
+scientist | sci,en,tist | sen | sci / en / tist를 조립해요.
+beautiful | beau,ti,ful | boo | beau / ti / ful을 이어 보세요.
+computer | com,pu,ter | per | com / pu / ter를 합쳐요.
+important | im,por,tant | port | im / por / tant를 이어 보세요.
+photograph | pho,to,graph | phone | pho / to / graph를 합쳐요.
+""", "a")
+
+BY_ID = {q["id"]: q for q in QUESTIONS}
+LEVEL_LABELS = {"beginner": "초급", "intermediate": "중급", "advanced": "고급"}
+COUNTS = {level: sum(q["level"] == level for q in QUESTIONS) for level in LEVEL_LABELS}
+assert len(BY_ID) == len(QUESTIONS) == 150, (len(QUESTIONS), COUNTS)
+assert COUNTS == {"beginner": 50, "intermediate": 50, "advanced": 50}, COUNTS
+assert all(len(q["options"]) == 4 and len(set(q["options"])) == 4 for q in QUESTIONS)
+assert all(q.get("answer", q["word"]) in q["options"] for q in QUESTIONS if q["kind"] != "build")
+assert all("".join(q["parts"]) == q["word"] for q in QUESTIONS if q["kind"] == "build")
