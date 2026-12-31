@@ -44,3 +44,30 @@ p{color:var(--muted);line-height:1.6}.eyebrow{text-transform:uppercase;letter-sp
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .buildrow{display:flex;justify-content:center;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
 .buildslot{min-width:64px;min-height:60px;padding:9px 14px;border-radius:14px;background:#eeeaff;border:2px dashed #ada5eb;display:grid;place-items:center;font-size:27px;font-weight:900;color:#4e44a3}
+
+/* v2: QR 초대 화면, 태블릿 터치 친화적인 학생 입장 */
+.teacher-invite{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:16px}
+.teacher-invite .roomcode{margin:9px 0 10px;font-size:clamp(38px,6vw,64px)}
+.invite-qr{width:100%;aspect-ratio:1;object-fit:contain;background:white;border:2px solid #e7e4f4;border-radius:19px;padding:8px}
+.invite-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-url{word-break:break-all;color:#596a82;background:#f5f6ff;padding:10px 13px;border-radius:11px;font-size:12px;margin-top:16px}
+.level-explain{margin-top:15px;background:#f4f2ff;border-radius:14px;padding:14px;color:#4d408a;font-size:14px;line-height:1.6}
+.join-landing{max-width:650px}.join-room-badge{display:inline-flex;gap:12px;align-items:center;border-radius:50px;background:#ece9ff;color:#5246b1;padding:13px 22px;font-size:18px;font-weight:800;margin-top:9px}.join-room-badge strong{font-size:28px;letter-spacing:.13em}
+.join-nickname{max-width:420px;margin:18px auto 0}.join-nickname input{font-size:20px}.join-nickname .btn{min-height:62px;font-size:20px}
+.linkbutton{border:0;background:none;color:#6854c4;font-size:13px;text-decoration:underline;margin-top:14px}
+.qr-overlay{position:fixed;inset:0;z-index:200;background:rgba(17,25,53,.86);display:grid;place-items:center;padding:15px;overflow-y:auto}
+.qr-overlay.hidden{display:none}.qr-modal{width:min(560px,100%);background:#fff;border-radius:30px;padding:clamp(20px,3vw,35px);text-align:center;position:relative;box-shadow:0 16px 60px rgba(0,0,0,.24)}
+.qr-modal .close-qr{position:absolute;top:15px;right:15px}
+.qr-modal h2{margin-top:18px}.qr-big{display:block;aspect-ratio:1;max-width:min(330px,74vw);width:100%;margin:10px auto;object-fit:contain;padding:7px;border:2px solid #e8e8f2;border-radius:20px}
+.qr-modal .roomcode{margin:10px 0;font-size:50px}
+@media(max-width:520px){.teacher-invite{grid-template-columns:1fr}.invite-qr{width:230px;max-width:100%;margin:auto}.invite-actions .btn{flex:1}.join-room-badge{font-size:14px}.join-room-badge strong{font-size:23px}}
+
+/* v3: 비공개 학습 통계, 오답 대기, 5초 보상 타이머, 방해 미니게임 */
+.deadline{font-size:clamp(20px,4vw,29px);font-weight:950;text-align:center;color:#b45222;background:#fff3db;border:2px solid #f7c771;padding:13px 16px;border-radius:17px;margin:15px 0}
+.reward-choice{border:3px solid transparent}.reward-swap{background:linear-gradient(145deg,#f2edff,#fff);border-color:#a393e8}.reward-steal{background:linear-gradient(145deg,#fff2e0,#fff);border-color:#eda74c}.reward-sabotage{background:linear-gradient(145deg,#e5f7fd,#fff);border-color:#6ac2d8}
+.reward-choice h2{font-size:clamp(22px,4vw,31px)}.reward-choice .target{background:white;min-height:77px}.reward-swap .target{border-color:#a89af0}.reward-steal .target{border-color:#f1b768}
+.skip-swap{width:100%;margin-top:17px;min-height:60px;font-size:18px!important}
+.pause-card{text-align:center;background:linear-gradient(135deg,#eff3ff,#fff)}.pause-card .deadline{color:#5145bd;background:#eeebff;border-color:#b2a7ef}
+.challenge-scene{text-align:center;border:3px solid #59bca9;background:linear-gradient(135deg,#e9fff8,#fff)}.challenge-scene .end-hero{font-size:52px;margin:6px 0}.challenge-scene .answers{text-align:left}
+.report-overlay{z-index:250}.report-modal{max-width:850px;width:100%;max-height:calc(100vh - 36px);overflow:auto;text-align:left}.report-modal .report-grid{overflow:auto;margin:15px 0}.report-table{width:100%;border-collapse:collapse;font-size:14px}.report-table th,.report-table td{padding:12px 10px;border-bottom:1px solid #e9e9f0;text-align:center;white-space:nowrap}.report-table th{background:#f1f0ff;color:#453a96}.report-table td:first-child,.report-table th:first-child{text-align:left}.report-modal h2{margin:0}.report-modal .field{max-width:480px;margin:14px 0}
+@media(max-width:520px){.report-modal{padding:17px}.report-table{font-size:12px}.report-table th,.report-table td{padding:9px 6px}.skip-swap{font-size:16px!important}}
